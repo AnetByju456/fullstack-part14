@@ -1,44 +1,49 @@
-const blogs = [
-  {
-    id: 1,
-    title: "Getting Started with React",
-    author: "Michael Chan",
-    url: "https://react.dev/",
-    likes: 12,
-  },
-  {
-    id: 2,
-    title: "Understanding Next.js",
-    author: "Lee Robinson",
-    url: "https://nextjs.org/",
-    likes: 8,
-  },
-  {
-    id: 3,
-    title: "Learning Full Stack Development",
-    author: "John Doe",
-    url: "https://fullstackopen.com/",
-    likes: 20,
-  },
-];
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import Link from "next/link";
+import { Suspense } from "react";
+
+type Blog = {
+  id: number;
+  title: string;
+  author: string;
+  url: string;
+  likes: number;
+};
+
+async function BlogList() {
+  const filePath = path.join(process.cwd(), "data", "blogs.json");
+  const fileContents = await readFile(filePath, "utf8");
+  const blogs = JSON.parse(fileContents.replace(/^\uFEFF/, "")) as Blog[];
+
+  return (
+    <ul>
+      {blogs.map((blog) => (
+        <li key={blog.id}>
+          <h2>{blog.title}</h2>
+          <p>Author: {blog.author}</p>
+          <p>
+            URL: <a href={blog.url}>{blog.url}</a>
+          </p>
+          <p>Likes: {blog.likes}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Blogs() {
   return (
     <main>
       <h1>Blogs</h1>
 
-      <ul>
-        {blogs.map((blog) => (
-          <li key={blog.id}>
-            <h2>{blog.title}</h2>
-            <p>Author: {blog.author}</p>
-            <p>
-              URL: <a href={blog.url}>{blog.url}</a>
-            </p>
-            <p>Likes: {blog.likes}</p>
-          </li>
-        ))}
-      </ul>
+      <p>
+        <Link href="/blogs/new">Create a new blog</Link>
+      </p>
+
+      <Suspense fallback={<p>Loading blogs...</p>}>
+        <BlogList />
+      </Suspense>
     </main>
   );
 }
