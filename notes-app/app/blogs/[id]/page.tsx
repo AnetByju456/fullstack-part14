@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-
+import { likeBlog } from "./actions";
 type Blog = {
   id: number;
   title: string;
@@ -42,6 +42,10 @@ async function BlogDetails({ params }: { params: Promise<{ id: string }> }) {
         URL: <a href={blog.url}>{blog.url}</a>
       </p>
       <p>Likes: {blog.likes}</p>
+      <form action={likeBlog}>
+        <input type="hidden" name="id" value={blog.id} />
+        <button type="submit">Like 👍</button>
+      </form>
     </>
   );
 }

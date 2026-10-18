@@ -1,4 +1,4 @@
-﻿[
+[
   {
     "id": 1,
     "title": "Getting Started with React",
@@ -11,7 +11,7 @@
     "title": "Understanding Next.js",
     "author": "Lee Robinson",
     "url": "https://nextjs.org/",
-    "likes": 8
+    "likes": 13
   },
   {
     "id": 3,
