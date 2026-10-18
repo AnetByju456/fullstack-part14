@@ -20,7 +20,9 @@ async function BlogList() {
     <ul>
       {blogs.map((blog) => (
         <li key={blog.id}>
-          <h2>{blog.title}</h2>
+          <h2>
+            <Link href={`/blogs/${blog.id}`}>{blog.title}</Link>
+          </h2>
           <p>Author: {blog.author}</p>
           <p>
             URL: <a href={blog.url}>{blog.url}</a>
