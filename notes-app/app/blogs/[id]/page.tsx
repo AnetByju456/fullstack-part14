@@ -44,7 +44,9 @@ async function BlogDetails({ params }: { params: Promise<{ id: string }> }) {
       <p>Likes: {blog.likes}</p>
       <form action={likeBlog}>
         <input type="hidden" name="id" value={blog.id} />
-        <button type="submit">Like 👍</button>
+        <button type="submit" className="cursor-pointer">
+          Like
+        </button>
       </form>
     </>
   );
