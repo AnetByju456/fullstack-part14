@@ -14,7 +14,9 @@ type Blog = {
 async function BlogList() {
   const filePath = path.join(process.cwd(), "data", "blogs.json");
   const fileContents = await readFile(filePath, "utf8");
-  const blogs = JSON.parse(fileContents.replace(/^\uFEFF/, "")) as Blog[];
+  const blogs = (
+    JSON.parse(fileContents.replace(/^\uFEFF/, "")) as Blog[]
+  ).sort((a, b) => b.likes - a.likes);
 
   return (
     <ul>

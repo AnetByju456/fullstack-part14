@@ -4,14 +4,14 @@
     "title": "Getting Started with React",
     "author": "Michael Chan",
     "url": "https://react.dev/",
-    "likes": 12
+    "likes": 25
   },
   {
     "id": 2,
     "title": "Understanding Next.js",
     "author": "Lee Robinson",
     "url": "https://nextjs.org/",
-    "likes": 13
+    "likes": 23
   },
   {
     "id": 3,
