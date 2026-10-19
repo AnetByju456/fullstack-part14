@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import Link from "next/link";
 import { Suspense } from "react";
-
+import SearchForm from "./SearchForm";
 type Blog = {
   id: number;
   title: string;
@@ -30,18 +30,7 @@ async function BlogList({
 
   return (
     <>
-      <form action="/blogs" method="get">
-        <input
-          type="search"
-          name="filter"
-          placeholder="Search by blog title..."
-          defaultValue={filter ?? ""}
-          className="border border-gray-400 rounded px-2 py-1"
-        />
-        <button type="submit" className="cursor-pointer">
-          Search
-        </button>
-      </form>
+      <SearchForm filter={filter ?? ""} />
 
       {blogs.length === 0 ? (
         <p>No blogs found.</p>
