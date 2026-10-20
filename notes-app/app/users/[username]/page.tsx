@@ -3,15 +3,13 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getUserWithBlogs } from "../../services/users";
 
-async function UserDetails({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const userId = Number(id);
-
-  if (!Number.isSafeInteger(userId) || userId <= 0) {
-    notFound();
-  }
-
-  const user = await getUserWithBlogs(userId);
+async function UserDetails({
+  params,
+}: {
+  params: Promise<{ username: string }>;
+}) {
+  const { username } = await params;
+  const user = await getUserWithBlogs(username);
 
   if (!user) {
     notFound();
@@ -20,7 +18,6 @@ async function UserDetails({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
       <h2>{user.name}</h2>
-      <p>Username: {user.username}</p>
 
       <h3>Blogs</h3>
 
@@ -31,7 +28,6 @@ async function UserDetails({ params }: { params: Promise<{ id: string }> }) {
           {user.blogs.map((blog) => (
             <li key={blog.id}>
               <Link href={`/blogs/${blog.id}`}>{blog.title}</Link>
-              {blog.likes > 0 && <span> - Likes: {blog.likes}</span>}
             </li>
           ))}
         </ul>
@@ -43,7 +39,7 @@ async function UserDetails({ params }: { params: Promise<{ id: string }> }) {
 export default function UserPage({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ username: string }>;
 }) {
   return (
     <main>
