@@ -15,6 +15,13 @@
       "when": 1792468937220,
       "tag": "0001_warm_maestro",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792472578426,
+      "tag": "0002_special_ben_urich",
+      "breakpoints": true
     }
   ]
 }

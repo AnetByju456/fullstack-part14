@@ -13,7 +13,9 @@ export const blogs = pgTable("blogs", {
   author: text("author").notNull(),
   url: text("url").notNull(),
   likes: integer("likes").notNull().default(0),
-  userId: integer("user_id").references(() => users.id),
+  userId: integer("user_id")
+    .notNull()
+    .references(() => users.id),
 });
 
 export const usersRelations = relations(users, ({ many }) => ({
