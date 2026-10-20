@@ -1,13 +1,12 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { getUsers } from "../services/users";
 
-export default async function Users() {
+async function UsersList() {
   const users = await getUsers();
 
   return (
-    <main>
-      <h1>Users</h1>
-
+    <>
       {users.length === 0 ? (
         <p>No users found.</p>
       ) : (
@@ -19,6 +18,18 @@ export default async function Users() {
           ))}
         </ul>
       )}
+    </>
+  );
+}
+
+export default function Users() {
+  return (
+    <main>
+      <h1>Users</h1>
+
+      <Suspense fallback={<p>Loading users...</p>}>
+        <UsersList />
+      </Suspense>
     </main>
   );
 }
