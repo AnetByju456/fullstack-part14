@@ -1,9 +1,15 @@
+
+import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "../services/session";
-import { generateToken } from "./actions";
-import Link from "next/link";
 import { getReadingListWithBlogs } from "../services/readingList";
+import { generateToken } from "./actions";
+import {
+  markAsRead,
+  markAsUnread,
+  removeFromReadingList,
+} from "./reading-list/actions";
 
 async function MyPageContent() {
   const user = await getCurrentUser();
@@ -12,25 +18,37 @@ async function MyPageContent() {
 
   const readingEntries = await getReadingListWithBlogs(user.id);
 
+  const unreadBlogs = readingEntries.filter((entry) => !entry.read);
+  const readBlogs = readingEntries.filter((entry) => entry.read);
+
   return (
     <main className="mx-auto min-h-screen max-w-3xl px-6 py-10">
       <div className="rounded-2xl border border-gray-700 bg-gray-900 p-8 shadow-xl">
-        <h1 className="text-3xl font-bold text-orange-500">My Page</h1>
+        <h1 className="text-3xl font-bold text-orange-500">
+          My Page
+        </h1>
 
         <div className="mt-8 space-y-4">
           <div>
             <p className="text-sm text-gray-400">Name</p>
-            <p className="text-lg font-semibold text-white">{user.name}</p>
+            <p className="text-lg font-semibold text-white">
+              {user.name}
+            </p>
           </div>
 
           <div>
             <p className="text-sm text-gray-400">Username</p>
-            <p className="text-lg font-semibold text-white">{user.username}</p>
+            <p className="text-lg font-semibold text-white">
+              {user.username}
+            </p>
           </div>
         </div>
 
+        {/* Personal API Token */}
         <div className="mt-8 border-t border-gray-700 pt-6">
-          <h2 className="text-xl font-bold text-white">Personal API Token</h2>
+          <h2 className="text-xl font-bold text-white">
+            Personal API Token
+          </h2>
 
           {user.token ? (
             <div className="mt-4 break-all rounded-lg border border-gray-700 bg-gray-800 p-4 font-mono text-sm text-orange-400">
@@ -52,38 +70,150 @@ async function MyPageContent() {
           </form>
         </div>
 
+        {/* Reading List */}
         <div className="mt-8 border-t border-gray-700 pt-6">
-          <h2 className="text-xl font-bold text-white">My Reading List</h2>
+          <h2 className="text-2xl font-bold text-orange-500">
+            My Reading List
+          </h2>
 
           <p className="mt-2 text-sm text-gray-400">
-            You have {readingEntries.length} saved blogs.
+            {readingEntries.length} saved blogs
           </p>
 
-          {readingEntries.length > 0 && (
-            <div className="mt-4 space-y-3">
-              {readingEntries.slice(0, 3).map((entry) => (
-                <div key={entry.id} className="rounded-lg bg-gray-800 p-4">
-                  <Link
-                    href={`/blogs/${entry.blog.id}`}
-                    className="font-semibold text-orange-400 hover:text-orange-300"
+          {/* Unread Blogs */}
+          <section className="mt-8">
+            <h3 className="mb-4 text-xl font-bold text-yellow-400">
+              Unread Blogs ({unreadBlogs.length})
+            </h3>
+
+            {unreadBlogs.length === 0 ? (
+              <p className="rounded-lg bg-gray-800 p-4 text-gray-400">
+                You have no unread blogs.
+              </p>
+            ) : (
+              <div className="space-y-4">
+                {unreadBlogs.map((entry) => (
+                  <article
+                    key={entry.id}
+                    className="rounded-xl border border-gray-700 bg-gray-800 p-5"
                   >
-                    {entry.blog.title}
-                  </Link>
+                    <Link
+                      href={`/blogs/${entry.blog.id}`}
+                      className="text-lg font-semibold text-orange-400 hover:text-orange-300"
+                    >
+                      {entry.blog.title}
+                    </Link>
 
-                  <p className="mt-1 text-sm text-gray-400">
-                    {entry.read ? "Read" : "Unread"}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
+                    <p className="mt-2 text-sm text-gray-400">
+                      Written by {entry.blog.author}
+                    </p>
 
-          <Link
-            href="/me/reading-list"
-            className="mt-5 inline-block rounded-lg bg-orange-500 px-5 py-3 font-semibold text-white transition hover:bg-orange-600"
-          >
-            View Reading List →
-          </Link>
+                    <div className="mt-4 flex flex-wrap gap-3">
+                      <form action={markAsRead}>
+                        <input
+                          type="hidden"
+                          name="id"
+                          value={entry.id}
+                        />
+                        <button
+                          type="submit"
+                          className="rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-green-700"
+                        >
+                          Mark as read
+                        </button>
+                      </form>
+
+                      <form action={removeFromReadingList}>
+                        <input
+                          type="hidden"
+                          name="id"
+                          value={entry.id}
+                        />
+                        <button
+                          type="submit"
+                          className="rounded-lg border border-red-500 px-4 py-2 text-sm text-red-400 transition hover:bg-red-500/10"
+                        >
+                          Remove
+                        </button>
+                      </form>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
+
+          {/* Read Blogs */}
+          <section className="mt-8">
+            <h3 className="mb-4 text-xl font-bold text-green-400">
+              Read Blogs ({readBlogs.length})
+            </h3>
+
+            {readBlogs.length === 0 ? (
+              <p className="rounded-lg bg-gray-800 p-4 text-gray-400">
+                You have no read blogs yet.
+              </p>
+            ) : (
+              <div className="space-y-4">
+                {readBlogs.map((entry) => (
+                  <article
+                    key={entry.id}
+                    className="rounded-xl border border-gray-700 bg-gray-800 p-5"
+                  >
+                    <Link
+                      href={`/blogs/${entry.blog.id}`}
+                      className="text-lg font-semibold text-orange-400 hover:text-orange-300"
+                    >
+                      {entry.blog.title}
+                    </Link>
+
+                    <p className="mt-2 text-sm text-gray-400">
+                      Written by {entry.blog.author}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap gap-3">
+                      <form action={markAsUnread}>
+                        <input
+                          type="hidden"
+                          name="id"
+                          value={entry.id}
+                        />
+                        <button
+                          type="submit"
+                          className="rounded-lg border border-blue-500 px-4 py-2 text-sm text-blue-400 transition hover:bg-blue-500/10"
+                        >
+                          Mark as unread
+                        </button>
+                      </form>
+
+                      <form action={removeFromReadingList}>
+                        <input
+                          type="hidden"
+                          name="id"
+                          value={entry.id}
+                        />
+                        <button
+                          type="submit"
+                          className="rounded-lg border border-red-500 px-4 py-2 text-sm text-red-400 transition hover:bg-red-500/10"
+                        >
+                          Remove
+                        </button>
+                      </form>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
+
+          <div className="mt-6">
+            <Link
+              href="/blogs"
+              className="text-sm font-medium text-blue-400 hover:text-blue-300"
+            >
+              Explore more blogs →
+            </Link>
+          </div>
         </div>
       </div>
     </main>
@@ -93,7 +223,11 @@ async function MyPageContent() {
 export default function MyPage() {
   return (
     <Suspense
-      fallback={<p className="p-8 text-gray-400">Loading your page...</p>}
+      fallback={
+        <p className="p-8 text-gray-400">
+          Loading your page...
+        </p>
+      }
     >
       <MyPageContent />
     </Suspense>
