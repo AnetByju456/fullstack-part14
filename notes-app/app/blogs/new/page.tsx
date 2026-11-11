@@ -1,13 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { createBlog } from "./actions";
+import { useNotification } from "../../components/NotificationContext";
 
 export default function NewBlog() {
   const [state, formAction] = useActionState(createBlog, {
     errors: {},
   });
+
+  const router = useRouter();
+  const { showNotification } = useNotification();
+
+  useEffect(() => {
+    if (state.success) {
+      showNotification("Blog created successfully!", "success");
+      router.push("/blogs");
+    }
+  }, [state.success, showNotification, router]);
 
   return (
     <main>
@@ -23,7 +35,7 @@ export default function NewBlog() {
             defaultValue={state.values?.title ?? ""}
           />
           {state.errors.title && (
-            <p style={{ color: "red" }}>{state.errors.title}</p>
+            <p className="text-red-600">{state.errors.title}</p>
           )}
         </div>
 
@@ -33,12 +45,10 @@ export default function NewBlog() {
             id="author"
             name="author"
             type="text"
-            required
-            minLength={5}
             defaultValue={state.values?.author ?? ""}
           />
           {state.errors.author && (
-            <p style={{ color: "red" }}>{state.errors.author}</p>
+            <p className="text-red-600">{state.errors.author}</p>
           )}
         </div>
 
@@ -48,11 +58,10 @@ export default function NewBlog() {
             id="url"
             name="url"
             type="url"
-            
             defaultValue={state.values?.url ?? ""}
           />
           {state.errors.url && (
-            <p style={{ color: "red" }}>{state.errors.url}</p>
+            <p className="text-red-600">{state.errors.url}</p>
           )}
         </div>
 

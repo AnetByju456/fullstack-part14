@@ -1,6 +1,8 @@
 import "./globals.css";
 import AuthSessionProvider from "./components/SessionProvider";
 import NavBar from "./components/NavBar";
+import Notification from "./components/Notification";
+import { NotificationProvider } from "./components/NotificationContext";
 
 export const metadata = {
   title: "Blog List",
@@ -16,11 +18,15 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <AuthSessionProvider>
-          <NavBar />
+          <NotificationProvider>
+            <NavBar />
 
-          <hr />
+            <hr />
 
-          {children}
+            <Notification />
+
+            {children}
+          </NotificationProvider>
         </AuthSessionProvider>
       </body>
     </html>

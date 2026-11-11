@@ -16,6 +16,7 @@ type BlogFormState = {
     author: string;
     url: string;
   };
+  success?: boolean;
 };
 
 export async function createBlog(
@@ -84,5 +85,8 @@ export async function createBlog(
   revalidatePath("/users");
   revalidatePath(`/users/${user.username}`);
 
-  redirect("/blogs");
+  return {
+    errors: {},
+    success: true,
+  };
 }
