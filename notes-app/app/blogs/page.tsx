@@ -29,12 +29,12 @@ async function BlogList({
           {blogs.map((blog) => (
             <li
               key={blog.id}
-              className="rounded-xl border border-gray-700 bg-gray-900 p-5 shadow-md transition duration-200 hover:-translate-y-1 hover:border-indigo-500 hover:shadow-xl"
+              className="rounded-xl border border-gray-700 bg-gray-900 p-5 shadow-md transition duration-200 hover:-translate-y-1 hover:border-blue-500 hover:shadow-xl"
             >
               <h2 className="mb-3 text-xl font-bold text-white">
                 <Link
                   href={`/blogs/${blog.id}`}
-                  className="transition hover:text-indigo-400"
+                  className="transition text-orange-400 hover:text-blue-300"
                 >
                   {blog.title}
                 </Link>
@@ -45,7 +45,7 @@ async function BlogList({
                 <span className="font-medium text-gray-200">{blog.author}</span>
               </p>
 
-              <p className="mb-4 break-all text-sm text-indigo-400">
+              <p className="mb-4 break-all text-sm text-blue-400">
                 <a
                   href={blog.url}
                   target="_blank"
@@ -63,7 +63,7 @@ async function BlogList({
 
                 <Link
                   href={`/blogs/${blog.id}`}
-                  className="text-sm font-semibold text-indigo-400 hover:text-indigo-300"
+                  className="text-sm font-semibold text-blue-400 hover:text-blue-300"
                 >
                   Read more →
                 </Link>
@@ -95,7 +95,7 @@ export default function Blogs({
 
         <Link
           href="/blogs/new"
-          className="rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white shadow-md transition hover:bg-indigo-500"
+          className="rounded-lg bg-orange-500 px-5 py-3 font-semibold text-white shadow-md transition hover:bg-orange-600"
         >
           + Create a new blog
         </Link>

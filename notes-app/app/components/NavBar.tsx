@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -8,14 +7,11 @@ export default function NavBar() {
   const { data: session } = useSession();
 
   const linkStyle =
-    "rounded-md px-3 py-2 text-sm font-medium text-gray-300 transition hover:bg-gray-700 hover:text-white";
+    "rounded-md px-3 py-2 text-sm font-medium text-blue-400 transition hover:bg-gray-700 hover:text-blue-300";
 
   return (
     <nav className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-700 bg-gray-900 px-6 py-4 shadow-lg">
-      <Link
-        href="/"
-        className="text-xl font-bold tracking-wide text-white"
-      >
+      <Link href="/" className="text-xl font-bold tracking-wide text-white">
         BlogSpace
       </Link>
 
@@ -36,7 +32,7 @@ export default function NavBar() {
           <>
             <Link
               href="/blogs/new"
-              className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500"
+              className="rounded-md bg-orange-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-orange-600"
             >
               + Create blog
             </Link>
@@ -60,7 +56,7 @@ export default function NavBar() {
 
             <Link
               href="/register"
-              className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500"
+              className="rounded-md bg-orange-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-orange-600"
             >
               Register
             </Link>

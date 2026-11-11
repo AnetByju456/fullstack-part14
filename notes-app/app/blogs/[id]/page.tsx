@@ -20,7 +20,7 @@ async function BlogDetails({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <article className="rounded-2xl border border-gray-700 bg-gray-900 p-6 shadow-xl sm:p-10">
-      <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-indigo-400">
+      <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-blue-400">
         Blog article
       </p>
 
@@ -44,7 +44,7 @@ async function BlogDetails({ params }: { params: Promise<{ id: string }> }) {
           href={blog.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="break-all text-indigo-400 transition hover:text-indigo-300 hover:underline"
+          className="break-all text-blue-400 transition hover:text-blue-300 hover:underline"
         >
           {blog.url}
         </a>
@@ -61,7 +61,7 @@ async function BlogDetails({ params }: { params: Promise<{ id: string }> }) {
 
           <button
             type="submit"
-            className="rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white transition hover:bg-indigo-500 active:scale-95"
+            className="rounded-lg bg-orange-500 px-6 py-3 font-semibold text-white transition hover:bg-orange-600 active:scale-95"
           >
             ♥ Like this blog
           </button>
@@ -71,7 +71,7 @@ async function BlogDetails({ params }: { params: Promise<{ id: string }> }) {
       <div className="mt-8">
         <Link
           href="/blogs"
-          className="text-sm font-medium text-indigo-400 hover:text-indigo-300"
+          className="text-sm font-medium text-blue-400 hover:text-blue-300"
         >
           ← Back to blogs
         </Link>

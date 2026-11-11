@@ -22,7 +22,7 @@ export default function NewBlog() {
   }, [state.success, showNotification, router]);
 
   const inputStyle =
-    "mt-2 w-full rounded-lg border border-gray-600 bg-gray-800 px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30";
+    "mt-2 w-full rounded-lg border border-gray-600 bg-gray-800 px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30";
 
   return (
     <main className="mx-auto min-h-screen max-w-2xl px-6 py-12">
@@ -103,7 +103,7 @@ export default function NewBlog() {
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <button
               type="submit"
-              className="rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white shadow-md transition hover:bg-indigo-500 active:scale-95"
+              className="rounded-lg bg-orange-500 px-6 py-3 font-semibold text-white shadow-md transition hover:bg-orange-600 active:scale-95"
             >
               Publish blog
             </button>
