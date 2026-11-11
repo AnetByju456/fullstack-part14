@@ -5,7 +5,16 @@ import { redirect } from "next/navigation";
 import { createBlog as saveBlog } from "../../services/blogs";
 import { getCurrentUser } from "../../services/session";
 
-export async function createBlog(formData: FormData) {
+export async function createBlog(
+  _prevState: { error: string },
+  formData: FormData,
+) {
+  const user = await getCurrentUser();
+
+  if (!user) {
+    redirect("/login");
+  }
+
   const title = formData.get("title");
   const author = formData.get("author");
   const url = formData.get("url");
@@ -18,23 +27,27 @@ export async function createBlog(formData: FormData) {
     !author.trim() ||
     !url.trim()
   ) {
-    throw new Error("Title, author, and URL are required.");
+    return { error: "Title, author, and URL are required." };
+  }
+
+  if (
+    title.trim().length < 5 ||
+    author.trim().length < 5 ||
+    url.trim().length < 5
+  ) {
+    return {
+      error: "Title, author, and URL must each be at least 5 characters long.",
+    };
   }
 
   try {
     const parsedUrl = new URL(url.trim());
 
     if (!["http:", "https:"].includes(parsedUrl.protocol)) {
-      throw new Error("Invalid protocol");
+      return { error: "Please enter a valid HTTP or HTTPS URL." };
     }
   } catch {
-    throw new Error("Please enter a valid HTTP or HTTPS URL.");
-  }
-
-  const user = await getCurrentUser();
-
-  if (!user) {
-    redirect("/login");
+    return { error: "Please enter a valid HTTP or HTTPS URL." };
   }
 
   await saveBlog({
