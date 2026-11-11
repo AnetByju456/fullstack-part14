@@ -29,6 +29,13 @@
       "when": 1794395814865,
       "tag": "0003_oval_hiroim",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794424233907,
+      "tag": "0004_clear_maddog",
+      "breakpoints": true
     }
   ]
 }

@@ -30,27 +30,29 @@ export default function NavBar() {
 
         {session ? (
           <>
-            <Link
-              href="/blogs/new"
-              className="rounded-md bg-orange-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-orange-600"
-            >
-              + Create blog
+            <Link href="/blogs/new" className={linkStyle}>
+              Create blog
             </Link>
 
-            <span className="px-2 text-sm text-gray-300">
-              {session.user?.name}
-            </span>
+            <Link href="/me" className={linkStyle}>
+              Me
+            </Link>
+
+            
 
             <button
               onClick={() => signOut()}
-              className="rounded-md border border-gray-600 px-3 py-2 text-sm text-gray-300 transition hover:border-red-500 hover:bg-red-500/10 hover:text-red-400"
+              className="rounded-md bg-blue-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-400"
             >
               Logout
             </button>
           </>
         ) : (
           <>
-            <Link href="/login" className={linkStyle}>
+            <Link
+              href="/login"
+              className="rounded-md bg-blue-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-900"
+            >
               Login
             </Link>
 
