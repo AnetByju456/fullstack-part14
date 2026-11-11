@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createBlog as saveBlog } from "../../services/blogs";
 import { getCurrentUser } from "../../services/session";
+import { addBlogToReadingList } from "../../services/readingList";
 
 type BlogFormState = {
   errors: {
@@ -74,16 +75,20 @@ export async function createBlog(
     };
   }
 
-  await saveBlog({
+  const blog = await saveBlog({
     title: title.trim(),
     author: author.trim(),
     url: url.trim(),
     userId: user.id,
   });
 
+  await addBlogToReadingList(user.id, blog.id);
+
   revalidatePath("/blogs");
   revalidatePath("/users");
   revalidatePath(`/users/${user.username}`);
+  revalidatePath("/me");
+  revalidatePath("/me/reading-list");
 
   return {
     errors: {},
