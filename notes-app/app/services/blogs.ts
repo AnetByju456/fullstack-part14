@@ -1,6 +1,6 @@
 import { asc, desc, eq, ilike, sql } from "drizzle-orm";
 import { db } from "../../db";
-import { blogs, users } from "../../db/schema";
+import { blogs} from "../../db/schema";
 
 export async function getBlogs(filter = "") {
   const searchTerm = filter.trim();
@@ -22,21 +22,12 @@ export async function getBlogById(id: number) {
   return result[0];
 }
 
-
 export async function createBlog(data: {
   title: string;
   author: string;
   url: string;
+  userId: number;
 }) {
-  // Temporarily assign the blog to a random user
-  const user = await db.query.users.findFirst({
-    orderBy: sql`RANDOM()`,
-  });
-
-  if (!user) {
-    throw new Error("Cannot create a blog because no users exist.");
-  }
-
   const result = await db
     .insert(blogs)
     .values({
@@ -44,13 +35,12 @@ export async function createBlog(data: {
       author: data.author,
       url: data.url,
       likes: 0,
-      userId: user.id,
+      userId: data.userId,
     })
     .returning();
 
   return result[0];
 }
-
 
 export async function incrementBlogLikes(id: number) {
   const result = await db

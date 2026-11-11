@@ -1,5 +1,6 @@
-import Link from "next/link";
 import "./globals.css";
+import AuthSessionProvider from "./components/SessionProvider";
+import NavBar from "./components/NavBar";
 
 export const metadata = {
   title: "Blog List",
@@ -14,17 +15,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <nav>
-          <Link href="/">Home</Link>
-          {" | "}
-          <Link href="/blogs">Blogs</Link>
-          {" | "}
-          <Link href="/users">Users</Link>
-        </nav>
+        <AuthSessionProvider>
+          <NavBar />
 
-        <hr />
+          <hr />
 
-        {children}
+          {children}
+        </AuthSessionProvider>
       </body>
     </html>
   );

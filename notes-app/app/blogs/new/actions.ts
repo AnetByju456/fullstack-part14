@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createBlog as saveBlog } from "../../services/blogs";
+import { getCurrentUser } from "../../services/session";
 
 export async function createBlog(formData: FormData) {
   const title = formData.get("title");
@@ -30,12 +31,22 @@ export async function createBlog(formData: FormData) {
     throw new Error("Please enter a valid HTTP or HTTPS URL.");
   }
 
+  const user = await getCurrentUser();
+
+  if (!user) {
+    redirect("/login");
+  }
+
   await saveBlog({
     title: title.trim(),
     author: author.trim(),
     url: url.trim(),
+    userId: user.id,
   });
 
   revalidatePath("/blogs");
+  revalidatePath("/users");
+  revalidatePath(`/users/${user.username}`);
+
   redirect("/blogs");
 }
