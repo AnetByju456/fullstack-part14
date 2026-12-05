@@ -5,8 +5,7 @@ import { redirect } from "next/navigation";
 import { incrementBlogLikes } from "../../services/blogs";
 import { getCurrentUser } from "../../services/session";
 import {
-  addBlogToReadingList,
-  isBlogInReadingList,
+  addBlogToReadingList
 } from "../../services/readingList";
 import { getBlogById } from "../../services/blogs";
 

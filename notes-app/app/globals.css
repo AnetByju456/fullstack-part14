@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #111827;
+  --background: #131b2d;
   --foreground: #f3f4f6;
 }
 
@@ -22,3 +22,81 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+
+/* Markdown homepage styling */
+.markdown {
+  color: #f3f4f6;
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+
+.markdown h1 {
+  color: #f97316;
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 1.5rem 0 1rem;
+  line-height: 1.2;
+}
+
+.markdown h2 {
+  color: #f97316;
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin: 2rem 0 0.75rem;
+}
+
+.markdown h3 {
+  color: #fb923c;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.markdown p {
+  color: #d1d5db;
+  margin: 1rem 0;
+  line-height: 1.8;
+}
+
+.markdown strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.markdown a {
+  color: #60a5fa;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.markdown a:hover {
+  color: #93c5fd;
+}
+
+.markdown ul,
+.markdown ol {
+  margin: 1rem 0;
+  padding-left: 2rem;
+  color: #d1d5db;
+  line-height: 1.8;
+}
+
+.markdown ul {
+  list-style-type: disc;
+}
+
+.markdown ol {
+  list-style-type: decimal;
+}
+
+.markdown li {
+  margin: 0.5rem 0;
+  padding-left: 0.25rem;
+}
+
+.markdown hr {
+  border-color: #374151;
+  margin: 2rem 0;
+}
+
