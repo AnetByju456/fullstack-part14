@@ -16,9 +16,7 @@ export default function NavBar() {
       </Link>
 
       <div className="flex flex-wrap items-center gap-2">
-        <Link href="/" className={linkStyle}>
-          Home
-        </Link>
+        
 
         <Link href="/blogs" className={linkStyle}>
           Blogs
