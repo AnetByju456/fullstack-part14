@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import { useNotification } from "../components/NotificationContext";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { showNotification } = useNotification();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -29,6 +31,7 @@ export default function LoginPage() {
         return;
       }
 
+      showNotification("Login successful!", "success");
       router.push("/");
       router.refresh();
     } catch {
@@ -89,7 +92,10 @@ export default function LoginPage() {
           </div>
 
           {error && (
-            <p className="rounded-lg border border-red-800 bg-red-950/50 p-3 text-sm text-red-400">
+            <p
+              data-testid="error-message"
+              className="rounded-lg border border-red-800 bg-red-950/50 p-3 text-sm text-red-400"
+            >
               {error}
             </p>
           )}
@@ -97,6 +103,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
+            data-testid="login-button"
             className="w-full rounded-lg bg-orange-500 px-5 py-3 font-semibold text-white transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "Logging in..." : "Login"}
