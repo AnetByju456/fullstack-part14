@@ -16,9 +16,7 @@ export default function RegisterPage() {
     <main className="flex min-h-[80vh] items-center justify-center px-6 py-12">
       <div className="w-full max-w-lg rounded-2xl border border-gray-700 bg-gray-900 p-8 shadow-xl">
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-white">
-            Create an account
-          </h1>
+          <h1 className="text-3xl font-bold text-white">Create an account</h1>
           <p className="mt-2 text-gray-400">
             Join BlogSpace and share your favourite blogs.
           </p>
@@ -41,7 +39,10 @@ export default function RegisterPage() {
               defaultValue={state.values?.username ?? ""}
             />
             {state.errors.username && (
-              <p className="mt-2 text-sm text-red-400">
+              <p
+                data-testid="username-error"
+                className="mt-2 text-sm text-red-400"
+              >
                 {state.errors.username}
               </p>
             )}
@@ -63,9 +64,7 @@ export default function RegisterPage() {
               defaultValue={state.values?.name ?? ""}
             />
             {state.errors.name && (
-              <p className="mt-2 text-sm text-red-400">
-                {state.errors.name}
-              </p>
+              <p className="mt-2 text-sm text-red-400">{state.errors.name}</p>
             )}
           </div>
 
@@ -95,7 +94,7 @@ export default function RegisterPage() {
               htmlFor="passwordConfirm"
               className="block text-sm font-semibold text-gray-200"
             >
-              Confirm password
+              Confirm Password
             </label>
             <input
               id="passwordConfirm"
@@ -105,7 +104,10 @@ export default function RegisterPage() {
               className={inputStyle}
             />
             {state.errors.passwordConfirm && (
-              <p className="mt-2 text-sm text-red-400">
+              <p
+                data-testid="passwordConfirm-error"
+                className="mt-2 text-sm text-red-400"
+              >
                 {state.errors.passwordConfirm}
               </p>
             )}
@@ -113,6 +115,7 @@ export default function RegisterPage() {
 
           <button
             type="submit"
+            data-testid="register-button"
             className="w-full rounded-lg bg-orange-500 px-5 py-3 font-semibold text-white transition hover:bg-orange-600"
           >
             Create account
