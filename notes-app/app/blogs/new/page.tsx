@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { createBlog } from "./actions";
 import { useNotification } from "../../components/NotificationContext";
@@ -13,9 +13,11 @@ export default function NewBlog() {
 
   const router = useRouter();
   const { showNotification } = useNotification();
+  const hasRedirected = useRef(false);
 
   useEffect(() => {
-    if (state.success) {
+    if (state.success && !hasRedirected.current) {
+      hasRedirected.current = true;
       showNotification("Blog created successfully!", "success");
       router.push("/blogs");
     }
@@ -39,7 +41,7 @@ export default function NewBlog() {
               htmlFor="title"
               className="block text-sm font-semibold text-gray-200"
             >
-              Blog title
+              Title
             </label>
 
             <input
@@ -83,7 +85,7 @@ export default function NewBlog() {
               htmlFor="url"
               className="block text-sm font-semibold text-gray-200"
             >
-              Blog URL
+              URL
             </label>
 
             <input
@@ -103,9 +105,10 @@ export default function NewBlog() {
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <button
               type="submit"
+              data-testid="create-blog-button"
               className="rounded-lg bg-orange-500 px-6 py-3 font-semibold text-white shadow-md transition hover:bg-orange-600 active:scale-95"
             >
-              Publish blog
+              Create
             </button>
 
             <Link

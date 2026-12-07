@@ -16,6 +16,7 @@ export default function Notification() {
 
   return (
     <div
+      data-testid="notification"
       role={type === "error" ? "alert" : "status"}
       className={`my-4 rounded-md border-l-4 px-4 py-3 font-medium ${styles}`}
     >

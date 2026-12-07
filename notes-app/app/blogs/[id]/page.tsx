@@ -30,19 +30,30 @@ async function BlogDetails({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <main className="mx-auto min-h-screen max-w-3xl px-6 py-10">
-      <article className="rounded-2xl border border-gray-700 bg-gray-900 p-6 shadow-xl sm:p-10">
+      <article
+        data-testid="blog-detail"
+        className="rounded-2xl border border-gray-700 bg-gray-900 p-6 shadow-xlsm:p-10"
+      >
         <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-blue-400">
           Blog article
         </p>
 
-        <h1 className="mb-6 text-3xl font-bold leading-tight text-orange-500 sm:text-4xl">
+        <h1
+          data-testid="blog-title"
+          className="mb-6 text-3xl font-bold leading-tight text-orange-500 sm:text-4xl"
+        >
           {blog.title}
         </h1>
 
         <div className="mb-8 border-b border-gray-700 pb-6">
           <p className="text-gray-400">
             Written by{" "}
-            <span className="font-semibold text-gray-200">{blog.author}</span>
+            <span
+              data-testid="blog-author"
+              className="font-semibold text-gray-200"
+            >
+              {blog.author}
+            </span>
           </p>
         </div>
 
@@ -88,6 +99,7 @@ async function BlogDetails({ params }: { params: Promise<{ id: string }> }) {
               <form action={addToReadingList}>
                 <input type="hidden" name="id" value={blog.id} />
                 <button
+                  data-testid="add-to-reading-list-button"
                   type="submit"
                   className="w-full rounded-lg border border-orange-500 px-6 py-3 font-semibold text-orange-400 transition hover:bg-orange-500 hover:text-white"
                 >

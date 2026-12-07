@@ -1,8 +1,8 @@
-import { defineConfig } from "@playwright/test"
-import dotenv from "dotenv"
+import { defineConfig } from "@playwright/test";
+import dotenv from "dotenv";
 
-// Load .env.test in CI, otherwise .env.local
-dotenv.config({ path: process.env.CI ? ".env.test" : ".env.local", quiet: true })
+// Always use the separate test database for Playwright
+dotenv.config({ path: ".env.test", quiet: true });
 
 export default defineConfig({
   testDir: "./tests",
@@ -17,6 +17,6 @@ export default defineConfig({
   webServer: {
     command: "npm run dev",
     url: "http://localhost:3000",
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
   },
-})
+});

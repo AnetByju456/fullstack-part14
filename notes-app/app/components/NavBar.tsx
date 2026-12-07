@@ -16,30 +16,26 @@ export default function NavBar() {
       </Link>
 
       <div className="flex flex-wrap items-center gap-2">
-        
-
         <Link href="/blogs" className={linkStyle}>
-          Blogs
+          blogs
         </Link>
 
         <Link href="/users" className={linkStyle}>
-          Users
+          users
         </Link>
 
         {session ? (
           <>
             <Link href="/blogs/new" className={linkStyle}>
-              Create blog
+              create blog
             </Link>
 
             <Link href="/me" className={linkStyle}>
-              Me
+              me
             </Link>
 
-            
-
             <button
-              onClick={() => signOut()}
+              onClick={() => signOut({ redirectTo: "/" })}
               className="rounded-md bg-blue-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-400"
             >
               Logout
@@ -51,14 +47,14 @@ export default function NavBar() {
               href="/login"
               className="rounded-md bg-blue-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-900"
             >
-              Login
+              login
             </Link>
 
             <Link
               href="/register"
               className="rounded-md bg-orange-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-orange-600"
             >
-              Register
+              register
             </Link>
           </>
         )}

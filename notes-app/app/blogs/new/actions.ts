@@ -90,8 +90,8 @@ export async function createBlog(
   revalidatePath("/me");
   revalidatePath("/me/reading-list");
 
-  return {
-    errors: {},
-    success: true,
-  };
+ return {
+  errors: {},
+  success: true,
+};
 }

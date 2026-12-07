@@ -25,7 +25,10 @@ async function BlogList({
           </p>
         </div>
       ) : (
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul
+          data-testid="blogs-list"
+          className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {blogs.map((blog) => (
             <li
               key={blog.id}
@@ -58,7 +61,7 @@ async function BlogList({
 
               <div className="flex items-center justify-between border-t border-gray-700 pt-4">
                 <span className="text-sm text-gray-400">
-                  ♥ {blog.likes} Likes
+                  ♥ {blog.likes} likes
                 </span>
 
                 <Link
