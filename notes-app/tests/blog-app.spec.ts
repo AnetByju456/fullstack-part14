@@ -96,19 +96,6 @@ test.describe("Blog Application", () => {
       await loginUser(page, "testuser", "testpass123");
 
       await page.goto("/blogs");
-      console.log(
-        "Blog list count:",
-        await page.getByTestId("blogs-list").count(),
-      );
-
-      console.log(
-        "Blog list HTML:",
-        await page
-          .getByTestId("blogs-list")
-          .evaluateAll((elements) =>
-            elements.map((element) => element.outerHTML),
-          ),
-      );
 
       // Click logout button
       await page.getByRole("button", { name: /logout/i }).click();
@@ -243,7 +230,9 @@ test.describe("Blog Application", () => {
       await page.goto("/blogs");
 
       // Both blogs should be visible
-      const blogsList = page.getByTestId("blogs-list");
+      const blogsList = page
+        .locator('[data-testid="blogs-list"]:visible')
+        .last();
       await expect(blogsList).toContainText("First Blog");
       await expect(blogsList).toContainText("Second Blog");
     });
@@ -287,21 +276,27 @@ test.describe("Blog Application", () => {
 
       await page.goto("/blogs");
 
-      const blogsList = page.getByTestId("blogs-list");
+      const filterInputs = page.locator('[data-testid="filter-input"]:visible');
 
-      // All blogs should be visible initially
+      const blogsList = page
+        .locator('[data-testid="blogs-list"]:visible')
+        .last();
+
       await expect(blogsList).toContainText("React Tutorial");
       await expect(blogsList).toContainText("Node.js Guide");
       await expect(blogsList).toContainText("React Advanced");
 
-      // Filter by "React"
-      await page.getByTestId("filter-input").fill("React");
-      await page.getByTestId("search-button").click();
+      await filterInputs.fill("React");
+      await page.locator('[data-testid="search-button"]:visible').click();
+      await expect(page).toHaveURL(/\/blogs\?filter=React/);
 
       // Only React blogs should be visible
-      await expect(blogsList).toContainText("React Tutorial");
-      await expect(blogsList).toContainText("React Advanced");
-      await expect(blogsList).not.toContainText("Node.js Guide");
+      const filteredBlogs = page
+        .locator('[data-testid="blogs-list"]:visible')
+        .last();
+      await expect(filteredBlogs).toContainText("React Tutorial");
+      await expect(filteredBlogs).toContainText("React Advanced");
+      await expect(filteredBlogs).not.toContainText("Node.js Guide");
     });
 
     test("blog shows like count", async ({ page }) => {
