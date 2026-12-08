@@ -1,4 +1,4 @@
-import { Page } from "@playwright/test"
+import { expect, Page } from "@playwright/test"
 
 const baseUrl = "http://localhost:3000"
 
@@ -59,6 +59,8 @@ export const createBlog = async (
   await page.getByLabel("Author", { exact: true }).fill(author)
   await page.getByLabel("URL", { exact: true }).fill(url)
   await page.getByRole("button", { name: "Create" }).click()
-  // Wait for navigation to blogs page
-  await page.waitForURL("/blogs")
+  await expect(page.getByTestId("notification")).toHaveText(
+    "Blog created successfully!",
+  )
+  await page.goto("/blogs")
 }

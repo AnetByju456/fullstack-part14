@@ -306,7 +306,9 @@ test.describe("Blog Application", () => {
       await page.goto("/blogs");
 
       // Should show 0 likes initially
-      const blogsList = page.getByTestId("blogs-list");
+      const blogsList = page
+        .locator('[data-testid="blogs-list"]:visible')
+        .last();
       await expect(blogsList).toContainText("0 likes");
     });
   });
